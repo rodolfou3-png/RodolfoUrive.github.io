@@ -26,16 +26,9 @@
     line-height: 1.6;
   }
 
-  .mono {
-    font-family: "SF Mono", "Cascadia Code", Consolas, monospace;
-  }
+  .mono { font-family: "SF Mono", "Cascadia Code", Consolas, monospace; }
 
-  /* ---------- layout shell ---------- */
-  .wrap {
-    max-width: 880px;
-    margin: 0 auto;
-    padding: 0 28px;
-  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 28px; }
 
   header {
     position: sticky;
@@ -53,231 +46,66 @@
     height: 60px;
   }
 
-  .brand {
-    font-weight: 600;
-    letter-spacing: 0.2px;
-    color: var(--text);
-    text-decoration: none;
-    font-size: 15px;
-  }
-
+  .brand { font-weight: 600; letter-spacing: 0.2px; color: var(--text); text-decoration: none; font-size: 15px; }
   .brand span { color: var(--amber); }
 
-  .nav-links {
-    display: flex;
-    gap: 26px;
-    list-style: none;
-  }
-
-  .nav-links a {
-    color: var(--text-dim);
-    text-decoration: none;
-    font-size: 14px;
-    transition: color 0.15s ease;
-  }
-
+  .nav-links { display: flex; gap: 26px; list-style: none; }
+  .nav-links a { color: var(--text-dim); text-decoration: none; font-size: 14px; transition: color 0.15s ease; }
   .nav-links a:hover, .nav-links a:focus-visible { color: var(--text); }
 
-  /* ---------- hero ---------- */
-  .hero {
-    padding: 88px 0 64px;
-    border-bottom: 1px solid var(--line);
-    position: relative;
-    overflow: hidden;
-  }
+  .hero { padding: 88px 0 64px; border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
+  .hero-chart { position: absolute; right: -40px; top: 40px; width: 340px; opacity: 0.35; pointer-events: none; }
 
-  .hero-chart {
-    position: absolute;
-    right: -40px;
-    top: 40px;
-    width: 340px;
-    opacity: 0.35;
-    pointer-events: none;
-  }
+  .eyebrow { color: var(--teal); font-size: 13px; margin-bottom: 14px; }
+  .contact-line { color: var(--text-dim); font-size: 13px; margin-top: 4px; }
 
-  .eyebrow {
-    color: var(--teal);
-    font-size: 13px;
-    margin-bottom: 14px;
-  }
+  h1 { font-size: 40px; font-weight: 650; letter-spacing: -0.5px; max-width: 560px; line-height: 1.15; }
+  .hero p.lead { margin-top: 18px; max-width: 500px; color: var(--text-dim); font-size: 16px; }
+  .hero-links { display: flex; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
 
-  h1 {
-    font-size: 42px;
-    font-weight: 650;
-    letter-spacing: -0.5px;
-    max-width: 560px;
-    line-height: 1.15;
-  }
-
-  .hero p.lead {
-    margin-top: 18px;
-    max-width: 480px;
-    color: var(--text-dim);
-    font-size: 16px;
-  }
-
-  .hero-links {
-    display: flex;
-    gap: 14px;
-    margin-top: 28px;
-  }
-
-  .btn {
-    display: inline-block;
-    padding: 10px 18px;
-    border-radius: 4px;
-    font-size: 14px;
-    text-decoration: none;
-    transition: opacity 0.15s ease;
-  }
-
+  .btn { display: inline-block; padding: 10px 18px; border-radius: 4px; font-size: 14px; text-decoration: none; transition: opacity 0.15s ease; }
   .btn:hover { opacity: 0.85; }
+  .btn-primary { background: var(--amber); color: #12161c; font-weight: 600; }
+  .btn-secondary { border: 1px solid var(--line); color: var(--text); }
 
-  .btn-primary {
-    background: var(--amber);
-    color: #12161c;
-    font-weight: 600;
-  }
-
-  .btn-secondary {
-    border: 1px solid var(--line);
-    color: var(--text);
-  }
-
-  /* ---------- section headers ---------- */
   section { padding: 64px 0; border-bottom: 1px solid var(--line); }
   section:last-of-type { border-bottom: none; }
 
-  .section-head {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    margin-bottom: 36px;
-  }
+  .section-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 36px; }
+  .section-head h2 { font-size: 22px; font-weight: 650; }
+  .section-head .count { color: var(--text-dim); font-size: 13px; }
 
-  .section-head h2 {
-    font-size: 22px;
-    font-weight: 650;
-  }
-
-  .section-head .count {
-    color: var(--text-dim);
-    font-size: 13px;
-  }
-
-  /* ---------- CV / resume ---------- */
-  .cv-block { margin-bottom: 34px; }
+  .cv-block { margin-bottom: 30px; }
   .cv-block:last-child { margin-bottom: 0; }
 
-  .cv-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-    margin-bottom: 6px;
-  }
-
+  .cv-row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 6px; }
   .cv-role { font-weight: 600; font-size: 16px; }
   .cv-org { color: var(--teal); font-weight: 500; }
-  .cv-date {
-    color: var(--text-dim);
-    font-size: 13px;
-    white-space: nowrap;
-  }
+  .cv-date { color: var(--text-dim); font-size: 13px; white-space: nowrap; }
 
-  .cv-desc { color: var(--text-dim); font-size: 14.5px; max-width: 640px; }
+  .cv-desc { color: var(--text-dim); font-size: 14.5px; max-width: 640px; margin: 0; padding-left: 18px; }
+  .cv-desc li { margin-bottom: 4px; }
 
-  .skills-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 6px;
-  }
+  .skills-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .skill-pill { padding: 5px 12px; border: 1px solid var(--line); border-radius: 4px; font-size: 13px; color: var(--text-dim); background: var(--bg-panel); }
 
-  .skill-pill {
-    padding: 5px 12px;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    font-size: 13px;
-    color: var(--text-dim);
-    background: var(--bg-panel);
-  }
+  .project-list { display: flex; flex-direction: column; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
 
-  /* ---------- projects ---------- */
-  .project-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-    background: var(--line);
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    overflow: hidden;
-  }
-
-  .project {
-    background: var(--bg-panel);
-    padding: 22px 24px;
-    display: grid;
-    grid-template-columns: 96px 1fr auto;
-    gap: 20px;
-    align-items: start;
-  }
-
-  .project-num {
-    color: var(--teal);
-    font-size: 13px;
-  }
-
-  .project-name {
-    font-weight: 600;
-    font-size: 16px;
-    margin-bottom: 6px;
-  }
-
-  .project-desc {
-    color: var(--text-dim);
-    font-size: 14.5px;
-    max-width: 520px;
-  }
-
-  .project-tools {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 10px;
-  }
-
-  .project-tools span {
-    font-size: 12px;
-    color: var(--amber);
-  }
-
-  .project-link {
-    color: var(--text);
-    font-size: 13px;
-    text-decoration: none;
-    border: 1px solid var(--line);
-    padding: 6px 12px;
-    border-radius: 4px;
-    white-space: nowrap;
-  }
-
+  .project { background: var(--bg-panel); padding: 22px 24px; display: grid; grid-template-columns: 96px 1fr auto; gap: 20px; align-items: start; }
+  .project-num { color: var(--teal); font-size: 13px; }
+  .project-name { font-weight: 600; font-size: 16px; margin-bottom: 6px; }
+  .project-desc { color: var(--text-dim); font-size: 14.5px; max-width: 520px; }
+  .project-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .project-tools span { font-size: 12px; color: var(--amber); }
+  .project-link { color: var(--text); font-size: 13px; text-decoration: none; border: 1px solid var(--line); padding: 6px 12px; border-radius: 4px; white-space: nowrap; }
   .project-link:hover { border-color: var(--teal); color: var(--teal); }
 
-  /* ---------- footer ---------- */
-  footer {
-    padding: 40px 0 64px;
-    text-align: center;
-    color: var(--text-dim);
-    font-size: 13px;
-  }
-
+  footer { padding: 40px 0 64px; text-align: center; color: var(--text-dim); font-size: 13px; }
   footer a { color: var(--teal); text-decoration: none; }
 
-  /* ---------- responsive ---------- */
   @media (max-width: 640px) {
     .hero-chart { display: none; }
-    h1 { font-size: 32px; }
+    h1 { font-size: 30px; }
     .nav-links { gap: 16px; }
     .project { grid-template-columns: 1fr; }
     .project-num { display: none; }
@@ -306,12 +134,13 @@
       <polyline points="0,110 40,90 80,100 120,55 160,70 200,30 240,45 280,10" fill="none" stroke="#e0a63c" stroke-width="2"/>
       <polyline points="0,130 40,120 80,115 120,95 160,100 200,80 240,85 280,60" fill="none" stroke="#4a9b95" stroke-width="2"/>
     </svg>
-    <p class="eyebrow mono">Data Analyst</p>
-    <h1>Hi, I'm Rodolfo Urive. I turn your messy data into decisions.</h1>
-    <p class="lead">I am an analytical and detail-oriented Data Analyst with a strong foundation in statistical modeling, data visualization, and business intelligence.</p>
+    <p class="eyebrow mono">Data Analyst · Bilingual (English/Spanish)</p>
+    <h1>Hi, I'm Rodolfo Urive. I turn messy data into decisions.</h1>
+    <p class="lead">Analytical, detail-oriented Data Analyst with a strong foundation in statistical modeling, data visualization, and business intelligence — currently pursuing an MS in Business Data Analytics &amp; AI.</p>
+    <p class="contact-line mono">Mission, TX · (956) 510-3731 · rodolfou3@gmail.com</p>
     <div class="hero-links">
       <a href="#projects" class="btn btn-primary">View projects</a>
-      <a href="CV-RodolfoUrive.pdf" class="btn btn-secondary">Download resume (PDF)</a>
+      <a href="CV-RodolfoUrive.pdf" class="btn btn-secondary" download>Download resume (PDF)</a>
     </div>
   </div>
 </section>
@@ -320,7 +149,9 @@
   <div class="wrap">
     <div class="section-head"><h2>About</h2></div>
     <p style="max-width:640px; color:var(--text-dim);">
-      I leverage data to drive decision-making, improve customer retention, and optimize operational processes. I am experienced in cleaning data sets, monitoring KPIs, and translating complex data into actionable business insights.
+      I leverage data to drive decision-making, improve customer retention, and optimize operational processes.
+      Advanced proficiency in Excel, SQL, and statistical analysis, with hands-on experience cleaning data sets,
+      monitoring KPIs, and translating complex data into actionable business insights.
     </p>
   </div>
 </section>
@@ -331,43 +162,100 @@
 
     <div class="cv-block">
       <div class="cv-row">
-        <div><span class="cv-role">Bilingual Customer Service Representative</span> · <span class="cv-org">TTEC</span></div>
-        <div class="cv-date mono">June 2025 — Present</div>
+        <div><span class="cv-role">Bilingual Customer Service Representative</span> · <span class="cv-org">TTEC, McAllen, TX</span></div>
+        <div class="cv-date mono">Jul 2026 — Present</div>
       </div>
-      <p class="cv-desc">Maintained data integrity by accurately inputting and updating 50+ customer records daily in Salesforce while supporting Bank of America accounts.</p>
+      <ul class="cv-desc">
+        <li>Handle incoming inquiries from credit card company customers with professionalism, empathy, and efficiency.</li>
+        <li>Provide bilingual (English/Spanish) support, interpreting account details and explaining banking products, services, and digital tools clearly.</li>
+        <li>Navigate multiple secure banking systems simultaneously to troubleshoot account issues and resolve discrepancies.</li>
+        <li>Maintain high standards for customer satisfaction (CSAT), handle time metrics, and quality assurance adherence.</li>
+      </ul>
     </div>
 
     <div class="cv-block">
       <div class="cv-row">
-        <div><span class="cv-role">Retention Specialist</span> · <span class="cv-org">Spectrum</span></div>
-        <div class="cv-date mono">Aug 2024 — July 2025</div>
+        <div><span class="cv-role">Assistant Manager</span> · <span class="cv-org">La Tuna, Donna, TX</span></div>
+        <div class="cv-date mono">May 2025 — Jun 2026</div>
       </div>
-      <p class="cv-desc">Analyzed customer churn patterns and identified 3 key risk factors, leading to targeted retention interventions. Consistently exceeded retention targets by 15% through data-driven sales strategies.</p>
+      <ul class="cv-desc">
+        <li>Handled money management, CRM verification, and organizing across daily operations.</li>
+      </ul>
     </div>
 
     <div class="cv-block">
       <div class="cv-row">
-        <div><span class="cv-role">Assistant Manager</span> · <span class="cv-org">La Tuna</span></div>
-        <div class="cv-date mono">May 2025 — June 2026</div>
+        <div><span class="cv-role">Retention Specialist</span> · <span class="cv-org">Spectrum, Pharr, TX</span></div>
+        <div class="cv-date mono">Aug 2024 — Jul 2025</div>
       </div>
-      <p class="cv-desc">Optimized daily operations by analyzing inventory supply data, reducing waste by 20%.</p>
+      <ul class="cv-desc">
+        <li>Built strong customer relationships, resulting in a high rate of repeat business and referrals.</li>
+        <li>Used CRM software to track customer interactions, update account information, and manage leads.</li>
+        <li>Collaborated with the team to develop upselling and cross-selling strategies.</li>
+        <li>Managed inbound sales inquiries via phone, email, and online chat.</li>
+      </ul>
+    </div>
+
+    <div class="cv-block">
+      <div class="cv-row">
+        <div><span class="cv-role">Sales Specialist</span> · <span class="cv-org">La Tuna, Alamo, TX</span></div>
+        <div class="cv-date mono">Feb 2022 — Dec 2024</div>
+      </div>
+      <ul class="cv-desc">
+        <li>Assisted customers in selecting products based on their preferences and needs, and operated the register accurately.</li>
+        <li>Managed inventory levels using CRM tools, monitoring stock and restocking merchandise as needed.</li>
+        <li>Contributed ideas for visual merchandising displays that increased product visibility.</li>
+      </ul>
+    </div>
+
+    <div class="cv-block">
+      <div class="cv-row">
+        <div><span class="cv-role">Bather</span> · <span class="cv-org">PetSmart, McAllen, TX</span></div>
+        <div class="cv-date mono">Oct 2021 — Nov 2022</div>
+      </div>
+      <ul class="cv-desc">
+        <li>Provided professional grooming services to a diverse range of pets, using proper handling and restraint techniques.</li>
+        <li>Managed appointment scheduling efficiently to maximize productivity while accommodating client preferences.</li>
+      </ul>
+    </div>
+
+    <div class="cv-block">
+      <div class="cv-row">
+        <div><span class="cv-role">Student Teacher</span> · <span class="cv-org">UTRGV, Edinburg, TX</span> <span class="mono" style="font-size:12px; color:var(--text-dim);">(Part-time)</span></div>
+        <div class="cv-date mono">Aug 2019 — May 2022</div>
+      </div>
+      <ul class="cv-desc">
+        <li>Completed a 3-year educator preparation program (UTeach UTRGV), integrating pedagogical theory with classroom practice.</li>
+        <li>Designed and delivered inquiry-based STEM lesson plans for diverse student populations.</li>
+        <li>Used data-driven assessments to monitor and improve student comprehension and academic outcomes.</li>
+      </ul>
+    </div>
+
+    <div class="cv-block">
+      <div class="cv-row">
+        <div><span class="cv-role">Data Entry Clerk (Internship)</span> · <span class="cv-org">UTRGV, Edinburg, TX</span></div>
+        <div class="cv-date mono">Jan 2019 — Aug 2019</div>
+      </div>
+      <ul class="cv-desc">
+        <li>Supported sponsorship data entry and organized events, working in Excel and Python.</li>
+      </ul>
     </div>
 
     <div class="section-head" style="margin-top:44px;"><h2>Education</h2></div>
     <div class="cv-block">
       <div class="cv-row">
-        <div><span class="cv-role">Master of Science, Business Data Analytics & AI</span> · <span class="cv-org">University of Texas Rio Grande Valley</span></div>
+        <div><span class="cv-role">MS, Business Data Analytics &amp; AI (Healthcare Concentration)</span> · <span class="cv-org">UTRGV</span></div>
         <div class="cv-date mono">Expected: Oct 2027</div>
       </div>
-      <p class="cv-desc">Relevant Coursework: Predictive Analytics, Machine Learning, Healthcare Data, Business Intelligence</p>
+      <p class="cv-desc" style="padding-left:0;">Relevant coursework: Predictive Analytics, Machine Learning, Healthcare Data, Business Intelligence.</p>
     </div>
-    
+
     <div class="cv-block">
       <div class="cv-row">
-        <div><span class="cv-role">Bachelor of Science in Statistics</span> · <span class="cv-org">University of Texas Rio Grande Valley</span></div>
+        <div><span class="cv-role">BS in Statistics</span> · <span class="cv-org">UTRGV</span></div>
         <div class="cv-date mono">Graduated: May 2026</div>
       </div>
-      <p class="cv-desc">Relevant Coursework: Applied Calculus, Statistical Analysis, Business Analytics, Linear Algebra</p>
+      <p class="cv-desc" style="padding-left:0;">Relevant coursework: Applied Calculus, Statistical Analysis, Business Analytics, Linear Algebra.</p>
     </div>
 
     <div class="section-head" style="margin-top:44px;"><h2>Skills</h2></div>
@@ -381,6 +269,8 @@
       <span class="skill-pill">MATLAB</span>
       <span class="skill-pill">LaTeX</span>
       <span class="skill-pill">A/B Testing</span>
+      <span class="skill-pill">KPI Tracking</span>
+      <span class="skill-pill">Predictive Analytics</span>
     </div>
   </div>
 </section>
@@ -389,7 +279,7 @@
   <div class="wrap">
     <div class="section-head">
       <h2>Projects</h2>
-      <span class="count mono">3 selected</span>
+      <span class="count mono">4 selected</span>
     </div>
 
     <div class="project-list">
@@ -398,9 +288,7 @@
         <div>
           <div class="project-name">Healthcare Cost Dashboard</div>
           <p class="project-desc">Built an interactive Tableau dashboard analyzing 5+ years of Texas hospital cost data to identify spending trends.</p>
-          <div class="project-tools mono">
-            <span>Tableau</span>
-          </div>
+          <div class="project-tools mono"><span>Tableau</span></div>
         </div>
         <a href="https://github.com/rodolfou3-png" class="project-link">View →</a>
       </div>
@@ -408,11 +296,9 @@
       <div class="project">
         <div class="project-num mono">02</div>
         <div>
-          <div class="project-name">Apple Financial Recovery Analysis</div>
-          <p class="project-desc">Analyzed historical 1990s corporate data to evaluate sales trends and financial turnaround markers. Executed correlation modeling and outlier detection.</p>
-          <div class="project-tools mono">
-            <span>Python</span><span>·</span><span>R</span><span>·</span><span>SQL</span>
-          </div>
+          <div class="project-name">Churn Prediction Model</div>
+          <p class="project-desc">Developed a logistic regression model in Python to predict customer churn using historical subscription data, reaching 85% accuracy.</p>
+          <div class="project-tools mono"><span>Python</span></div>
         </div>
         <a href="https://github.com/rodolfou3-png" class="project-link">View →</a>
       </div>
@@ -420,11 +306,19 @@
       <div class="project">
         <div class="project-num mono">03</div>
         <div>
+          <div class="project-name">Apple Financial Recovery Analysis</div>
+          <p class="project-desc">Analyzed historical 1990s corporate data to evaluate sales trends and financial turnaround markers, using correlation modeling and outlier detection.</p>
+          <div class="project-tools mono"><span>Python</span><span>·</span><span>R</span><span>·</span><span>SQL</span></div>
+        </div>
+        <a href="https://github.com/rodolfou3-png" class="project-link">View →</a>
+      </div>
+
+      <div class="project">
+        <div class="project-num mono">04</div>
+        <div>
           <div class="project-name">Academic Performance Regression Analysis</div>
-          <p class="project-desc">Assessed the statistical impact of the COVID-19 pandemic on student test scores across pre-, during-, and post-pandemic timelines. Developed applied linear regression models.</p>
-          <div class="project-tools mono">
-            <span>R</span><span>·</span><span>LaTeX</span>
-          </div>
+          <p class="project-desc">Assessed the statistical impact of COVID-19 on student test scores across pre-, during-, and post-pandemic timelines using applied linear regression models.</p>
+          <div class="project-tools mono"><span>R</span><span>·</span><span>LaTeX</span></div>
         </div>
         <a href="https://github.com/rodolfou3-png" class="project-link">View →</a>
       </div>
