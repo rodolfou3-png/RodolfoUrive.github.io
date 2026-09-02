@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rodolfo Urive — Data Analyst</title>
+<style>
+  :root {
+    --bg: #12161c;
+    --bg-panel: #171c24;
+    --line: #262d38;
+    --text: #e9ecf1;
+    --text-dim: #8b95a7;
+    --amber: #e0a63c;
+    --teal: #4a9b95;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", "Inter", Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+
+  .mono {
+    font-family: "SF Mono", "Cascadia Code", Consolas, monospace;
+  }
+
+  /* ---------- layout shell ---------- */
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    background: rgba(18, 22, 28, 0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+    z-index: 10;
+  }
+
+  nav.wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+
+  .brand {
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 15px;
+  }
+
+  .brand span { color: var(--amber); }
+
+  .nav-links {
+    display: flex;
+    gap: 26px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.15s ease;
+  }
+
+  .nav-links a:hover, .nav-links a:focus-visible { color: var(--text); }
+
+  /* ---------- hero ---------- */
+  .hero {
+    padding: 88px 0 64px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-chart {
+    position: absolute;
+    right: -40px;
+    top: 40px;
+    width: 340px;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .eyebrow {
+    color: var(--teal);
+    font-size: 13px;
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    font-size: 42px;
+    font-weight: 650;
+    letter-spacing: -0.5px;
+    max-width: 560px;
+    line-height: 1.15;
+  }
+
+  .hero p.lead {
+    margin-top: 18px;
+    max-width: 480px;
+    color: var(--text-dim);
+    font-size: 16px;
+  }
+
+  .hero-links {
+    display: flex;
+    gap: 14px;
+    margin-top: 28px;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 4px;
+    font-size: 14px;
+    text-decoration: none;
+    transition: opacity 0.15s ease;
+  }
+
+  .btn:hover { opacity: 0.85; }
+
+  .btn-primary {
+    background: var(--amber);
+    color: #12161c;
+    font-weight: 600;
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--line);
+    color: var(--text);
+  }
+
+  /* ---------- section headers ---------- */
+  section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+
+  .section-head h2 {
+    font-size: 22px;
+    font-weight: 650;
+  }
+
+  .section-head .count {
+    color: var(--text-dim);
+    font-size: 13px;
+  }
+
+  /* ---------- CV / resume ---------- */
+  .cv-block { margin-bottom: 34px; }
+  .cv-block:last-child { margin-bottom: 0; }
+
+  .cv-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+
+  .cv-role { font-weight: 600; font-size: 16px; }
+  .cv-org { color: var(--teal); font-weight: 500; }
+  .cv-date {
+    color: var(--text-dim);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .cv-desc { color: var(--text-dim); font-size: 14.5px; max-width: 640px; }
+
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  .skill-pill {
+    padding: 5px 12px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font-size: 13px;
+    color: var(--text-dim);
+    background: var(--bg-panel);
+  }
+
+  /* ---------- projects ---------- */
+  .project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .project {
+    background: var(--bg-panel);
+    padding: 22px 24px;
+    display: grid;
+    grid-template-columns: 96px 1fr auto;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .project-num {
+    color: var(--teal);
+    font-size: 13px;
+  }
+
+  .project-name {
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+
+  .project-desc {
+    color: var(--text-dim);
+    font-size: 14.5px;
+    max-width: 520px;
+  }
+
+  .project-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .project-tools span {
+    font-size: 12px;
+    color: var(--amber);
+  }
+
+  .project-link {
+    color: var(--text);
+    font-size: 13px;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 6px 12px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .project-link:hover { border-color: var(--teal); color: var(--teal); }
+
+  /* ---------- footer ---------- */
+  footer {
+    padding: 40px 0 64px;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 13px;
+  }
+
+  footer a { color: var(--teal); text-decoration: none; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 640px) {
+    .hero-chart { display: none; }
+    h1 { font-size: 32px; }
+    .nav-links { gap: 16px; }
+    .project { grid-template-columns: 1fr; }
+    .project-num { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#top" class="brand">RODOLFO<span>URIVE</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#cv">CV</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div id="top"></div>
+
+<section class="hero">
+  <div class="wrap">
+    <svg class="hero-chart" viewBox="0 0 300 140" xmlns="http://www.w3.org/2000/svg">
+      <polyline points="0,110 40,90 80,100 120,55 160,70 200,30 240,45 280,10" fill="none" stroke="#e0a63c" stroke-width="2"/>
+      <polyline points="0,130 40,120 80,115 120,95 160,100 200,80 240,85 280,60" fill="none" stroke="#4a9b95" stroke-width="2"/>
+    </svg>
+    <p class="eyebrow mono">Data Analyst</p>
+    <h1>Hi, I'm Rodolfo Urive. I turn your messy data into decisions.</h1>
+    <p class="lead">I am an analytical and detail-oriented Data Analyst with a strong foundation in statistical modeling, data visualization, and business intelligence.</p>
+    <div class="hero-links">
+      <a href="#projects" class="btn btn-primary">View projects</a>
+      <a href="CV-RodolfoUrive.pdf" class="btn btn-secondary">Download resume (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head"><h2>About</h2></div>
+    <p style="max-width:640px; color:var(--text-dim);">
+      I leverage data to drive decision-making, improve customer retention, and optimize operational processes. I am experienced in cleaning data sets, monitoring KPIs, and translating complex data into actionable business insights.
+    </p>
+  </div>
+</section>
+
+<section id="cv">
+  <div class="wrap">
+    <div class="section-head"><h2>Experience</h2></div>
+
+    <div class="cv-block">
+      <div class="cv-row">
+        <div><span class="cv-role">Bilingual Customer Service Representative</span> · <span class="cv-org">TTEC</span></div>
+        <div class="cv-date mono">June 2025 — Present</div>
+      </div>
+      <p class="cv-desc">Maintained data integrity by accurately inputting and updating 50+ customer records daily in Salesforce while supporting Bank of America accounts.</p>
+    </div>
+
+    <div class="cv-block">
+      <div class="cv-row">
+        <div><span class="cv-role">Retention Specialist</span> · <span class="cv-org">Spectrum</span></div>
+        <div class="cv-date mono">Aug 2024 — July 2025</div>
+      </div>
+      <p class="cv-desc">Analyzed customer churn patterns and identified 3 key risk factors, leading to targeted retention interventions. Consistently exceeded retention targets by 15% through data-driven sales strategies.</p>
+    </div>
+
+    <div class="cv-block">
+      <div class="cv-row">
+        <div><span class="cv-role">Assistant Manager</span> · <span class="cv-org">La Tuna</span></div>
+        <div class="cv-date mono">May 2025 — June 2026</div>
+      </div>
+      <p class="cv-desc">Optimized daily operations by analyzing inventory supply data, reducing waste by 20%.</p>
+    </div>
+
+    <div class="section-head" style="margin-top:44px;"><h2>Education</h2></div>
+    <div class="cv-block">
+      <div class="cv-row">
+        <div><span class="cv-role">Master of Science, Business Data Analytics & AI</span> · <span class="cv-org">University of Texas Rio Grande Valley</span></div>
+        <div class="cv-date mono">Expected: Oct 2027</div>
+      </div>
+      <p class="cv-desc">Relevant Coursework: Predictive Analytics, Machine Learning, Healthcare Data, Business Intelligence</p>
+    </div>
+    
+    <div class="cv-block">
+      <div class="cv-row">
+        <div><span class="cv-role">Bachelor of Science in Statistics</span> · <span class="cv-org">University of Texas Rio Grande Valley</span></div>
+        <div class="cv-date mono">Graduated: May 2026</div>
+      </div>
+      <p class="cv-desc">Relevant Coursework: Applied Calculus, Statistical Analysis, Business Analytics, Linear Algebra</p>
+    </div>
+
+    <div class="section-head" style="margin-top:44px;"><h2>Skills</h2></div>
+    <div class="skills-grid">
+      <span class="skill-pill">Excel (Advanced)</span>
+      <span class="skill-pill">SQL</span>
+      <span class="skill-pill">Python (Pandas, NumPy)</span>
+      <span class="skill-pill">Tableau</span>
+      <span class="skill-pill">Power BI</span>
+      <span class="skill-pill">R</span>
+      <span class="skill-pill">MATLAB</span>
+      <span class="skill-pill">LaTeX</span>
+      <span class="skill-pill">A/B Testing</span>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Projects</h2>
+      <span class="count mono">3 selected</span>
+    </div>
+
+    <div class="project-list">
+      <div class="project">
+        <div class="project-num mono">01</div>
+        <div>
+          <div class="project-name">Healthcare Cost Dashboard</div>
+          <p class="project-desc">Built an interactive Tableau dashboard analyzing 5+ years of Texas hospital cost data to identify spending trends.</p>
+          <div class="project-tools mono">
+            <span>Tableau</span>
+          </div>
+        </div>
+        <a href="https://github.com/rodolfou3-png" class="project-link">View →</a>
+      </div>
+
+      <div class="project">
+        <div class="project-num mono">02</div>
+        <div>
+          <div class="project-name">Apple Financial Recovery Analysis</div>
+          <p class="project-desc">Analyzed historical 1990s corporate data to evaluate sales trends and financial turnaround markers. Executed correlation modeling and outlier detection.</p>
+          <div class="project-tools mono">
+            <span>Python</span><span>·</span><span>R</span><span>·</span><span>SQL</span>
+          </div>
+        </div>
+        <a href="https://github.com/rodolfou3-png" class="project-link">View →</a>
+      </div>
+
+      <div class="project">
+        <div class="project-num mono">03</div>
+        <div>
+          <div class="project-name">Academic Performance Regression Analysis</div>
+          <p class="project-desc">Assessed the statistical impact of the COVID-19 pandemic on student test scores across pre-, during-, and post-pandemic timelines. Developed applied linear regression models.</p>
+          <div class="project-tools mono">
+            <span>R</span><span>·</span><span>LaTeX</span>
+          </div>
+        </div>
+        <a href="https://github.com/rodolfou3-png" class="project-link">View →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head"><h2>Get in touch</h2></div>
+    <p style="color:var(--text-dim); max-width:480px;">
+      Open to opportunities in data analytics. Reach me at
+      <a href="mailto:rodolfou3@gmail.com" style="color:var(--teal);">rodolfou3@gmail.com</a>
+      or connect on
+      <a href="https://linkedin.com/in/rodolfo-urive-069785172" style="color:var(--teal);">LinkedIn</a>.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Rodolfo Urive. Built with HTML &amp; CSS.</p>
+  </div>
+</footer>
+
+</body>
+</html>
